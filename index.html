@@ -116,7 +116,7 @@ h1 em {color:var(--accent);letter-spacing:-.043em}
 .gallery button {color:var(--accent)}
 .gallery span {min-width:3rem;text-align:center;font-size:.96rem;font-variant-numeric:tabular-nums}
 .gallery .icon {width:1.07rem}
-#school {position:relative;isolation:isolate;overflow:hidden;background:#0b383e;color:var(--paper);--line:#bbdad04d;grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr)}
+#school {position:relative;isolation:isolate;overflow:clip;background:#0b383e;color:var(--paper);--line:#bbdad04d;grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr)}
 .orbits {position:absolute;width:40%;height:auto;top:-3.5rem;right:-5%;z-index:-1;color:#9ad3c839;pointer-events:none}
 .school-photo {align-self:center;overflow:hidden;border-radius:1.2rem;background:#184b4e;border:1px solid #8db4a84f}
 .poster {display:block;position:relative;cursor:zoom-in}
@@ -131,7 +131,7 @@ h1 em {color:var(--accent);letter-spacing:-.043em}
 .channel-mark .icon {position:relative;left:-1px}
 .school-info .section-note {color:#9ed8cc}
 .school-info p,.school-info summary {color:#e1eeea;font-size:clamp(1.025rem,1.26vw,1.2rem);line-height:1.55}
-.school-info details {margin-top:1.4rem;border-top:1px solid var(--line)}
+.school-info details:first-of-type {margin-top:1.4rem;border-top:1px solid var(--line)}
 .school-actions {gap:clamp(1.1rem,2vw,2rem);flex-wrap:wrap;margin-top:1.8rem}
 .school-actions .btn {background:#d2eee6;color:#0c4143}
 .school-actions .btn:hover {background:#e6f8f0}
@@ -142,15 +142,46 @@ h1 em {color:var(--accent);letter-spacing:-.043em}
 #poster-view button {background:#0b383e;color:#f4f8ed}
 .request {color:var(--accent);font-weight:600}
 details {border-bottom:1px solid var(--line)}
-.panel-body>details,.courses,.bio-text>details:first-of-type {margin-top:1.65rem;border-top:1px solid var(--line)}
+.panel-body>details,.bio-text>details:first-of-type {margin-top:1.65rem;border-top:1px solid var(--line)}
 summary {list-style:none;justify-content:space-between;gap:1.5rem;font-weight:600;padding:1.2rem 0;line-height:1.4}
 summary::-webkit-details-marker {display:none}
-summary svg {transition:transform .16s}
+summary svg {margin-right:.32rem;transition:transform .16s}
 details[open] summary svg {transform:rotate(45deg)}
 details[open] {padding-bottom:1.4rem}
 .panel-body details p,.bio-text details p:first-of-type {margin-top:0}
 :where(.panel-body details) p {color:var(--muted)}
-.request {display:inline-block;margin-top:.85rem}
+.request {display:inline-block;margin-top:1rem}
+.course-group {margin-top:2rem}
+.course-group h4 {margin:0;padding:0 0 .7rem;color:var(--accent);font-size:.88rem;font-weight:600;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.courses summary {gap:.9rem;padding-block:1.05rem}
+.courses summary span {text-wrap:pretty}
+.courses summary svg {color:var(--accent)}
+.courses details[open] summary {color:var(--accent)}
+.course-info {color:var(--muted);font-size:1rem}
+.school-text p+p,.course-info p+p {margin-top:.85rem}
+.syllabus {margin:0;padding:0 0 0 1.25rem;line-height:1.52;text-wrap:pretty}
+p+.syllabus {margin-top:.75rem}
+.syllabus li {padding-left:.24rem}
+.syllabus li+li {margin-top:.68rem}
+.syllabus li::marker {color:var(--accent);font-weight:600}
+.school-info summary {gap:1rem}
+.school-info summary span {margin-right:auto}
+.school-info summary small {white-space:nowrap;color:#bbded6;font-weight:400;font-size:.91rem}
+.school-text .syllabus {color:#e1eeea;font-size:clamp(1rem,1.26vw,1.2rem);padding-left:1.6rem}
+.school-text .syllabus li::marker {color:#b5e3dd}
+.method-source {font-size:.94rem;text-decoration-color:#9ed8cc99}
+.method-source:hover {text-decoration-color:currentColor}
+@media(min-width:48.01rem){
+ #school .school-photo {align-self:start;position:sticky;top:calc(var(--bar) + 1rem)}
+}
+@media(max-width:48rem){
+ .school-info summary {gap:.55rem}
+ .school-info summary small {font-size:.82rem}
+ .course-group h4 {font-size:.8rem;letter-spacing:.065em}
+ .courses summary {gap:.65rem}
+ .courses summary span {hyphens:manual;overflow-wrap:anywhere}
+ .school-text .syllabus {padding-left:1.35rem}
+}
 .panel-body>.btn,.contacts .btn {margin-top:2rem}
 .bio {padding:var(--gap) 0;background:#103f43;color:var(--paper);--line:#ffffff47}
 .biography {grid-template-columns:1.08fr .92fr;align-items:start}
@@ -309,7 +340,7 @@ html:has(dialog[open]) {overflow:hidden}
  .panel h3 {font-size:clamp(2rem,3.65vw,2.55rem)}
  .channel {padding:1rem 1.1rem;font-size:1.1rem}
  .panel-body p {font-size:1rem}
- .school-info details {margin-top:1.2rem}
+ .school-info details:first-of-type {margin-top:1.2rem}
  .panel summary {padding:1rem 0;font-size:1rem}
  .panel {gap:3.5vw;--panel-pad:3.15vw}
 }
@@ -485,17 +516,113 @@ details[data-motion="closing"] summary svg {transform:none}
     <figcaption hidden><button type="button" data-step="-1" aria-label="Предыдущее фото"><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><span aria-live="polite" aria-atomic="true">1 / 3</span><button type="button" data-step="1" aria-label="Следующее фото"><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></figcaption>
    </figure>
    <div class="panel-body">
-    <div class="section-note">Семинары и мастер-классы</div>
-    <h3>Мануальные техники</h3>
-    <p>На занятиях показываю приёмы работы с телом. Выберите одну из восьми тем, чтобы узнать подробности и записаться на семинар.</p>
-    <div class="courses"><details name="course"><summary><span>Классический и лечебный массаж</span><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary><p>Поглаживание, растирание, разминание и вибрация. На занятии разбираем последовательность приёмов, ритм движений и положение рук.</p><a class="request" data-book="training" href="#contacts">Спросить о семинаре</a></details>
-     <details name="course"><summary><span>Мягкие мануальные и фасциальные техники</span><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary><p>Учимся работать с мягкими тканями. Обсуждаем, как выбирать направление движения и регулировать давление рук.</p><a class="request" data-book="training" href="#contacts">Спросить о семинаре</a></details>
-     <details name="course"><summary><span>Висцеральный массаж</span><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary><p>Изучаем ориентиры брюшной области, положение рук и принципы мягкого контакта. Отдельно обсуждаем ограничения метода.</p><a class="request" data-book="training" href="#contacts">Спросить о семинаре</a></details>
-     <details name="course"><summary><span>Гемолимфодренажный массаж</span><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary><p>Разбираем анатомию кровеносной и лимфатической систем, направление движений и ритм работы.</p><a class="request" data-book="training" href="#contacts">Спросить о семинаре</a></details>
-     <details name="course"><summary><span>Липолитический массаж</span><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary><p>Антицеллюлитный массаж тела. Сравниваем приёмы классического и липолитического массажа, разбираем последовательность работы с разными зонами.</p><a class="request" data-book="training" href="#contacts">Спросить о семинаре</a></details>
-     <details name="course"><summary><span>Основы краниосакральной остеопатии и биодинамики</span><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary><p>Знакомимся с терминологией и принципами метода, изучаем анатомические ориентиры черепа и крестца.</p><a class="request" data-book="training" href="#contacts">Спросить о семинаре</a></details>
-     <details name="course"><summary><span>Остеопатические и фасциальные техники работы с внутренними органами</span><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary><p>Тематические блоки охватывают грудную и брюшную полости, область таза, сердце и сосуды. Отдельно рассматриваем головной и спинной мозг.</p><a class="request" data-book="training" href="#contacts">Спросить о семинаре</a></details>
-     <details name="course"><summary><span>Психосоматическая коррекция</span><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary><p>Обсуждаем связь эмоций и телесных ощущений. Учимся задавать вопросы о самочувствии и замечать изменения напряжения в теле.</p><a class="request" data-book="training" href="#contacts">Спросить о семинаре</a></details></div>
+    <div class="section-note">Практическое обучение</div>
+    <h3>Семинары и мастер-классы</h3>
+    <p>В программе 12 семинаров. Откройте интересующую тему, чтобы посмотреть программу и запросить даты занятия.</p>
+    <div class="courses">
+     <div class="course-group">
+      <h4>Массаж</h4>
+      <details name="course">
+       <summary><span>Классический и лечебный массаж</span><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary>
+       <div class="course-info">
+        <p>Показываю четыре основных приёма массажа — поглаживание, растирание, разминание и вибрацию. На практике разбираем, как менять ритм движений и положение рук при переходе от одного приёма к другому.</p>
+        <a class="request" data-book="training" href="#contacts">Спросить о семинаре</a>
+       </div>
+      </details>
+      <details name="course">
+       <summary><span>Висцеральный массаж</span><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary>
+       <div class="course-info">
+        <p>Изучаем анатомические ориентиры брюшной полости. На практике отрабатываем мягкие приёмы работы с тканями в области внутренних органов, нервных стволов, сосудов и фасций.</p>
+        <ul class="syllabus"><li>Желудок, печень, желчный пузырь и кишечник. Работа сфинктеров и процессы пищеварения.</li><li>Почки, мочеточники и мочевой пузырь. Грудобрюшная и тазовая диафрагмы.</li><li>Связь подвижности тканей живота с движениями позвоночника, таза и нижних конечностей.</li><li>Рубцы, спайки и опущение внутренних органов. Границы применения ручных техник.</li><li>Венозный и лимфатический отток, отёки ног и варикозная болезнь. Как учитывать самочувствие и эмоциональное состояние человека.</li></ul>
+        <a class="request" data-book="training" href="#contacts">Спросить о семинаре</a>
+       </div>
+      </details>
+      <details name="course">
+       <summary><span>Гемолимфодренажный массаж. Испанская техника</span><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary>
+       <div class="course-info">
+        <p>Изучаем движение лимфы, возврат венозной крови и роль межклеточной жидкости. Показываю, как в испанской технике сочетают центральные и периферические приёмы, меняют направление, ритм и глубину движений.</p>
+        <p>Обсуждаем особенности работы с сухой кожей и подкожной клетчаткой, ограничения при отёках, лимфостазе и варикозной болезни.</p>
+        <a class="request" data-book="training" href="#contacts">Спросить о семинаре</a>
+       </div>
+      </details>
+      <details name="course">
+       <summary><span>Липолитический массаж тела</span><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary>
+       <div class="course-info">
+        <p>Разбираем последовательность работы с кожей и подкожной клетчаткой. Отрабатываем липолитические, дренажные, моделирующие и лифтинговые приёмы, затем знакомимся с компрессионным обёртыванием.</p>
+        <p>Показываю, как подбирать интенсивность движений и учитывать ощущения человека во время процедуры.</p>
+        <a class="request" data-book="training" href="#contacts">Спросить о семинаре</a>
+       </div>
+      </details>
+      <details name="course">
+       <summary><span>Точечный массаж при заболеваниях позвоночника и артериальной гипертензии</span><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary>
+       <div class="course-info">
+        <p>Знакомимся с традиционным представлением о меридианах и с акупрессурой — надавливанием на определённые точки тела. Разбираем расположение точек и особенности контакта.</p>
+        <p>Отдельно обсуждаем ограничения при повышенном давлении, острой боли и воспалении. Практическая часть посвящена технике массажа, а вопросы лечения остаются за врачом.</p>
+        <a class="request" data-book="training" href="#contacts">Спросить о семинаре</a>
+       </div>
+      </details>
+     </div>
+     <div class="course-group">
+      <h4>Мануальные техники и остеопатия</h4>
+      <details name="course">
+       <summary><span>Мягкие мануальные и фасциальные техники</span><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary>
+       <div class="course-info">
+        <p>Учимся работать с мягкими тканями. Обсуждаем, как выбирать направление движения и регулировать давление рук.</p>
+        <a class="request" data-book="training" href="#contacts">Спросить о семинаре</a>
+       </div>
+      </details>
+      <details name="course">
+       <summary><span>Комплексный подход к диагностике и коррекции структур опорно-двигательного аппарата</span><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary>
+       <div class="course-info">
+        <p>Разбираем анатомию и биомеханику позвоночника, плечевого пояса, таза и конечностей. На практике сопоставляем результаты осмотра и пальпации.</p>
+        <ul class="syllabus"><li>Избыточная и ограниченная подвижность суставов, триггерные зоны и фасциальные укорочения.</li><li>Мышечно-тонические болевые синдромы, остеохондропатии и радикулопатии.</li><li>Постизометрическая релаксация мышц, артикуляция и мобилизация суставов.</li><li>Миофасциальный массаж, вибрационные и перцептивные техники.</li></ul>
+        <a class="request" data-book="training" href="#contacts">Спросить о семинаре</a>
+       </div>
+      </details>
+      <details name="course">
+       <summary><span>Остеопатическая коррекция краниосакральной системы</span><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary>
+       <div class="course-info">
+        <p>Семинар для массажистов и специалистов по мануальным техникам. Знакомимся с основами краниосакральной остеопатии и биодинамики. Разбираем, что в этой методике называют «первичным дыхательным механизмом».</p>
+        <ul class="syllabus"><li>Перцепция, или «выслушивание», в области костей черепа, позвоночника и крестца.</li><li>Представления о движении спинномозговой жидкости и балансе твёрдой мозговой оболочки.</li><li>Краниосакральный ритм и его восприятие в практике метода.</li></ul>
+        <a class="request" data-book="training" href="#contacts">Спросить о семинаре</a>
+       </div>
+      </details>
+      <details name="course">
+       <summary><span>Остеопатические и фасциальные техники работы с внутренними органами</span><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary>
+       <div class="course-info">
+        <p>Разбираем анатомические связи грудной и брюшной полостей и области таза. Отдельные темы посвящены сердцу и сосудам, головному и спинному мозгу.</p>
+        <a class="request" data-book="training" href="#contacts">Спросить о семинаре</a>
+       </div>
+      </details>
+      <details name="course">
+       <summary><span>Остеопатическая коррекция структур головного мозга</span><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary>
+       <div class="course-info">
+        <p>Изучаем отделы головного мозга, строение нейронов, формирование связей и привычек. Обсуждаем ритмы мозга, эмоциональное развитие, мышление и регуляцию работы внутренних органов.</p>
+        <p>На практике разбираем терминологию и приёмы метода.</p>
+        <ul class="syllabus"><li>Баланс полушарий, работа с областью ствола мозга и ядрами вегетативной нервной системы в представлении авторов метода.</li><li>Мозжечок и координация движений, лимбическая система и эмоции, гиппокамп и память.</li><li>Техника снятия информационной нагрузки. Работа с твёрдой мозговой оболочкой и сегментами спинного мозга.</li></ul>
+        <a class="request" data-book="training" href="#contacts">Спросить о семинаре</a>
+       </div>
+      </details>
+     </div>
+     <div class="course-group">
+      <h4>Психосоматика и энерготерапия</h4>
+      <details name="course">
+       <summary><span>Психосоматическая коррекция</span><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary>
+       <div class="course-info">
+        <p>Обсуждаем связь эмоций и телесных ощущений. Учимся задавать вопросы о самочувствии и замечать изменения напряжения в теле.</p>
+        <a class="request" data-book="training" href="#contacts">Спросить о семинаре</a>
+       </div>
+      </details>
+      <details name="course">
+       <summary><span>Энерготерапия позвоночника. Работа с Пустотными каналами</span><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary>
+       <div class="course-info">
+        <p>В Теории Причинности позвоночник символизирует Временной столб, а Пустотные каналы связаны с представлением о течении Времени.</p>
+        <p>Разбираем, как в этой системе понимают связь собственного ритма человека с Мировым временем. На практике знакомимся с приёмами временного массажа и работой с Пустотными каналами.</p>
+        <a class="request" data-book="training" href="#contacts">Спросить о семинаре</a>
+       </div>
+      </details>
+     </div>
+    </div>
     <a class="btn" href="#contacts" data-book="training">Узнать даты и записаться</a>
    </div>
   </article>
@@ -519,15 +646,40 @@ details[data-motion="closing"] summary svg {transform:none}
     <div class="school-info">
      <div class="section-note">Сочинский филиал</div>
      <h3>Школа Причинности</h3>
-     <p>Я руковожу сочинским филиалом Центра «ЭЛЬНЭЛЬ» Школы причинно-следственных связей В. П. Гоча.</p>
-     <p>На занятиях изучаем метод работы в Причине. На примерах из жизни разбираем, как связаны события, наши реакции и поступки.</p>
+     <p>Я руковожу сочинским филиалом Центра «ЭЛЬНЭЛЬ» Школы причинно-следственных связей Василия Павловича Гоча.</p>
+     <p>Почему с разными людьми мы порой оказываемся в одной и той же ситуации? На семинарах изучаем Философию Тотальности и Метод работы в Причине. На примерах из жизни разбираем, как распознать привычный сценарий и изменить свою реакцию.</p>
      <details>
-      <summary>О программе школы <svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary>
-      <p>В основе занятий — Теория Причинности В. П. Гоча. Программа посвящена духовным практикам и личному развитию. Она проходит отдельно от индивидуальных приёмов по реабилитации.</p>
+      <summary><span>О программе школы</span><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary>
+      <div class="school-text">
+        <p>Философия Тотальности предлагает рассмотреть событие целиком. На семинаре мы прослеживаем, как связаны обстоятельства, наши мысли, слова и поступки. Так проще заметить, в какой момент можно было сделать другой выбор.</p>
+        <p>Например, вы согласились на просьбу, хотя хотели отказаться. Позже появилось раздражение. Мы возвращаемся к моменту разговора и разбираем, что повлияло на ответ. Что вы почувствовали? Чего опасались? Как можно было выразить своё решение иначе?</p>
+        <p>Основу курса составляет Теория Причинности Василия Павловича Гоча. На каждой ступени есть практические занятия. Курс посвящён духовным практикам и личному развитию. Его я провожу отдельно от приёмов по реабилитации.</p>
+        <p><a class="method-source" href="https://vasyl-goch.com/nauchnye-trudy/patenty-i-svidetelstva.html" target="_blank" rel="noopener noreferrer">Об авторстве метода Гоча, запись № 6029</a></p>
+      </div>
+     </details>
+     <details>
+      <summary><span>Кому подойдёт обучение</span><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary>
+      <div class="school-text">
+        <p>Курс подойдёт вам, если вы замечаете повторяющиеся ситуации в отношениях или на работе, хотите лучше понимать своё состояние и сочетать телесные и психологические практики.</p>
+        <p>На занятиях учимся замечать привычные реакции, рассматривать ситуацию с нескольких точек зрения и выходить за рамки оценок «хорошо» и «плохо». Разбираем примеры из повседневной жизни, бизнеса и творчества.</p>
+        <p>Можно прийти со своим вопросом. Например, почему трудно отстоять свою позицию, как договориться с близкими или за что взяться, когда творческая работа остановилась. Вместе разбираем, на что вы можете повлиять и какой шаг готовы сделать.</p>
+      </div>
+     </details>
+     <details>
+      <summary><span>Базовая ступень</span><small>10 тем</small><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary>
+      <div class="school-text">
+        <ol class="syllabus"><li>Факторы, влияющие на здоровье.</li><li>Принципы Причинности и их применение в повседневной жизни.</li><li>Время и пространство. Понятия «элементарный осциллятор» и «квант времени», Новое Время, моделирование и организация своего времени.</li><li>Квантовые уровни Мира, тонкие тела человека и частота вибраций в представлении школы.</li><li>Причина как голографическая запись. Эталонный образ, поиск и преобразование негативных причин.</li><li>Механизм причинно-следственной связи. Как в школе трактуют знаки ситуаций и будущих событий.</li><li>Сознание и Со-Знание. Четыре уровня восприятия событий — локальный, модельный, бытийный и тотальный.</li><li>Внутренний возраст от младенца до Учителя. Привычные модели поведения, взаимодействие с другими людьми и самодостаточность.</li><li>Духовность и псевдодуховность. Чем в Теории Причинности различаются иллюзия, реальность и действительность.</li><li>Мысль и Слово. Как завершить мысль, осознать смысл сказанного и заметить последствия своих слов.</li></ol>
+      </div>
+     </details>
+     <details>
+      <summary><span>Первая ступень</span><small>6 тем</small><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></summary>
+      <div class="school-text">
+        <ol class="syllabus"><li>Понятие Биополя. Потоки энергии, потенциальная и кинетическая энергия, динамические силы в терминологии школы.</li><li>Методика работы в Причине. Разбор ситуаций на практике.</li><li>Матрицы как внутреннее отображение образов причин и действующих сил.</li><li>Инструменты работы в Матрицах. Точка наблюдения и точка зрения, осознание, обнуление, преобразование потенциалом и топологические преобразования.</li><li>Гармонизация состояния и развитие внутренней состоятельности, или потенциальности.</li><li>Поляризационный массаж. Работа с позвоночником, областью внутренних органов и меридианами.</li></ol>
+      </div>
      </details>
     </div>
     <div class="school-actions">
-     <a class="btn" href="#contacts" data-book="school">Записаться на обучение</a>
+     <a class="btn" href="#contacts" data-book="school">Записаться на семинар</a>
      <a class="secondary" href="#contacts" data-book="consult"><svg aria-hidden="true" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21.7 11.7a9.6 9.6 0 0 1-9.8 9.2c-1.5 0-3.1-.3-4.3-1L2 21.4l1.6-5a8.8 8.8 0 0 1-1.4-4.7A9.5 9.5 0 0 1 11.9 2a9.6 9.6 0 0 1 9.8 9.7Z"/><path d="M8 12h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.3"/></svg>Задать вопрос</a>
     </div>
    </div>
@@ -788,7 +940,7 @@ all('.gallery').forEach(gallery=>{
 
 
 // Preserve the native summaries and their keyboard support.
-function fold(box,opening){
+function fold(box,opening,after){
   const start=box.getBoundingClientRect().height;
   moving.get(box)?.cancel();
   box.open=true;
@@ -799,6 +951,7 @@ function fold(box,opening){
     box.open=opening;
     box.style.removeProperty('overflow');
     delete box.dataset.motion;
+    if(after)after();
   });
 }
 const courses=all('.courses details');
@@ -812,7 +965,13 @@ all('details').forEach(box=>{
         if(other!==box && other.open && other.dataset.motion!=='closing')fold(other,false);
       });
     }
-    fold(box,opening);
+    fold(box,opening,()=>{
+      if(!opening || !courses.includes(box))return;
+      const summary=one('summary',box);
+      if(summary.getBoundingClientRect().top<topbar.getBoundingClientRect().bottom){
+        summary.scrollIntoView({block:'start',behavior:'instant'});
+      }
+    });
   });
 });
 one('[data-poster]').addEventListener('click',event=>{
@@ -841,14 +1000,15 @@ const wishes={
  practice:['Запись на приём','Хочу записаться на личный приём в Сочи. Подскажите, пожалуйста, ближайшее время и стоимость.'],
  online:['Онлайн-консультация','Хочу записаться на онлайн-консультацию. Подскажите, пожалуйста, ближайшее время и стоимость.'],
  training:['Запись на обучение','Интересуют семинары по мануальным техникам. Подскажите, пожалуйста, расписание и стоимость.'],
- school:['Обучение в Школе Причинности','Хочу записаться на занятия в сочинском филиале Школы Причинности. Когда можно начать?'],
+ school:['Семинар Школы Причинности','Хочу записаться на семинар по Философии Тотальности и Методу работы в Причине в Сочи. Подскажите, пожалуйста, с какой ступени начать и когда ближайшее занятие?'],
  consult:['Вопрос о Школе Причинности','Хочу узнать подробнее о методе работы в Причине. Можно ли договориться о консультации?']
 };
 all('[data-book]').forEach(link=>link.addEventListener('click',e=>{
   if(!book.showModal) return;
   e.preventDefault();
   const mode=link.dataset.book;
-  const course=mode==='training' ? one('details[open]:not([data-motion="closing"]) summary span',one('.courses'))?.textContent : '';
+  const chosen=link.closest('.courses details') || one('.courses details[open]:not([data-motion="closing"])');
+  const course=mode==='training' && chosen ? one('summary span',chosen).textContent : '';
   const [title,body]=wishes[mode];
   const text=encodeURIComponent('Здравствуйте, Сергей Владимирович! '+(course?'Интересует семинар «'+course+'». Подскажите, пожалуйста, даты и стоимость.':body));
   one('#booking-title').textContent=title;
