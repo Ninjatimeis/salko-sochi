@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://api.github.com; img-src data: blob:; media-src data: blob:; frame-src 'self' blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Редактор сайта · Сергей Салько</title>
+<style>
+:root{--ink:#143c40;--light:#e6efea;--green:#09665e;--border:#d5dfda;--muted:#496360;--white:#fffefa;--bg:#ebf0ec;--red:#9d3436}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 "Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select,summary,a{cursor:pointer}
+button,.button{border:1px solid var(--border);background:var(--white);border-radius:11px;font-weight:600;padding:10px 15px;line-height:1.3;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:7px;transition:background .16s}
+button:hover,.button:hover{background:var(--light)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #d8a65f;outline-offset:2px}
+[hidden]{display:none!important}
+a{color:var(--green);text-underline-offset:.24em}
+.primary{background:var(--green);color:white;border-color:var(--green)}
+.primary:hover{background:#084941}
+.quiet{background:transparent;border-color:transparent}
+.danger{color:var(--red)}
+h1,h2,p{margin:0} h1,h2{font:400 26px/1.14 Georgia,serif;letter-spacing:-.035em}
+h3{margin:0;font-size:16px;font-weight:600}
+header,.row,.tools,.device,.cap,.brand{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;padding:12px 24px;background:var(--white);border-bottom:1px solid var(--border);min-height:78px}
+.brand{gap:12px}.brand svg{color:var(--green);width:39px;height:47px}
+.brand h1{font-size:23px}.brand small{display:block;margin-top:2px;color:var(--muted)}
+header .tools{margin-left:auto}#status{font-size:13px;color:var(--muted);max-width:24em;text-align:right}
+main{grid-template-rows:minmax(0,1fr);display:grid;grid-template-columns:clamp(366px,32vw,484px) minmax(0,1fr);height:calc(100dvh - 78px)}
+aside{background:var(--white);border-right:1px solid var(--border);overflow:auto;scrollbar-width:thin}
+.selector{padding:18px 22px 14px;border-bottom:1px solid var(--border);background:var(--white);position:sticky;top:0;z-index:3}
+.tag{font-weight:600;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--green)}
+#section{margin-top:5px;background:#e8f1ed;border:none;font-size:17px;font-weight:600;padding:11px 12px;border-radius:10px;width:100%}
+#panel{padding:20px 22px 36px;display:grid;gap:17px}
+#panel,.pile,.item,.fields,label{grid-template-columns:minmax(0,1fr)}input,select,textarea{min-width:0}label{display:grid;gap:6px;font-size:13px;font-weight:600;min-width:0}
+input:not([type=file]),textarea{background:white;border:1px solid #cbd9d3;border-radius:9px;padding:10px 11px;display:block;width:100%;font-size:15px;line-height:1.45;font-weight:400}
+textarea{min-height:84px;max-height:60vh;resize:vertical}
+.note{font-size:13px;color:var(--muted);line-height:1.55}
+details{min-width:0;border:1px solid var(--border);border-radius:12px;background:#fff}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;padding:13px;list-style:none;overflow-wrap:anywhere}
+summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:21px;line-height:1;color:var(--green);flex-shrink:0}
+details[open]>summary:after{content:'−'}details[open]>summary{color:var(--green)}
+.fields,.pile{display:grid;gap:13px;min-width:0}
+.fields{padding:1px 13px 15px}
+.pile{border-top:1px solid var(--border);padding-top:18px;margin-top:3px;gap:9px}
+.item{border:1px solid var(--border);border-radius:12px;padding:12px;display:grid;gap:10px;min-width:0}
+.item img{width:100%;height:154px;object-fit:contain;border-radius:8px;background:#edf3f0;display:block}
+.row{flex-wrap:wrap}.row button,.small{font-size:13px;min-height:34px;padding:7px 10px;border-radius:8px}
+.row button.danger{margin-left:auto}
+.plus{color:var(--green);background:#f4f9f5;border-style:dashed;border-color:#99bab0}
+aside footer{border-top:1px solid var(--border);padding:16px 20px;display:grid;gap:10px}
+.view{min-height:0;min-width:0;display:flex;flex-direction:column;padding:0 22px 22px}
+.cap{justify-content:space-between;flex-wrap:wrap;padding:16px 0}
+.device{gap:3px;padding:3px;background:#dce6e0;border-radius:12px}
+.device button{padding:7px 11px;font-size:13px;border:none;border-radius:9px;background:transparent}
+.device button[aria-pressed=true]{background:var(--white);box-shadow:0 2px 6px #15363712}
+.frame{display:flex;justify-content:center;min-height:0;flex:1}
+iframe{border:1px solid #ccd9d3;border-radius:16px;width:100%;height:100%;background:#faf9f4;box-shadow:0 8px 25px #133e3610}
+#preview.phone{max-width:390px}
+#message{border-left:3px solid var(--green);padding:10px 14px;margin-bottom:10px;background:#fffefa;font-size:14px;overflow-wrap:anywhere}
+dialog{max-width:min(94vw,545px);color:var(--ink);border:none;background:var(--white);border-radius:18px;padding:24px;max-height:90dvh}
+dialog::backdrop{background:#072b32a6}dialog h2{margin-right:34px}
+dialog p{margin:12px 0}
+dialog .x{position:absolute;right:13px;top:12px;padding:5px 10px;font-size:21px}
+dialog label{margin:14px 0}dialog details{margin:12px 0}
+#test{width:96vw;height:94dvh;max-width:none;max-height:96dvh;padding:0 10px 10px;overflow:hidden}
+#test .cap{height:58px;padding:6px 10px}#test iframe{height:calc(100% - 58px)}
+#restore{position:fixed;inset:auto 18px 18px auto;max-width:min(450px,94vw);padding:16px;border:1px solid var(--border);border-radius:14px;box-shadow:0 10px 36px #072b3230;background:white;z-index:6}
+#restore .row{margin-top:12px}
+#loading{width:min(480px,90vw);margin:10vh auto;display:grid;gap:18px;padding:27px;background:var(--white);border-radius:16px}
+#mobilePreview{display:none}
+#report{font-weight:600;color:var(--green)}#report.bad{color:var(--red)}
+#publish ol{padding-left:21px}#publish li{margin:8px 0}
+@media(max-width:980px){header{padding:10px 14px}.view{padding:0 12px 12px}main{grid-template-columns:345px 1fr}.cap .tag{display:none}#status{max-width:150px}.brand small{display:none}.tools{gap:6px}header button{font-size:14px;padding:9px 11px}}
+@media(max-width:780px){header{flex-wrap:wrap;position:sticky;top:0;z-index:5;gap:8px}header .tools{width:100%;justify-content:space-between}header button{flex:1;padding:10px 6px}#status{font-size:12px;max-width:44%}main{display:block;height:auto}aside{border:0}.view{display:none}#mobilePreview{display:inline-flex}.selector{top:102px;padding:9px 16px;position:static}#panel{padding:14px 16px 22px}textarea,input:not([type=file]){font-size:16px}.brand h1{font-size:20px}.brand{gap:6px}.brand svg{height:34px;width:28px}dialog{padding:18px}.tools #help{flex:0 0 36px}.row button{min-height:40px}}
+@media(max-width:430px){header{padding:10px 12px}header .tools{gap:5px}.tools #help{flex:0 0 26px}.tools button{font-size:13px;min-height:42px;padding:7px 5px;line-height:1.15}.tools #send{flex:1.3}.tools #export{flex:1.15}#status{max-width:39%;line-height:1.2}.brand h1{font-size:18px}#test .cap{padding:5px 0}#test .cap b{font-size:13px}#test .cap button{font-size:13px;padding:7px 6px}.fields{padding-inline:9px}}
+@media(max-width:355px){header .tools{gap:3px}.tools button{font-size:12px}.tools #help{flex-basis:22px}.brand h1{font-size:17px}.brand svg{width:22px}header{padding-inline:8px}#test .cap{justify-content:flex-end}#test .cap b{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 61 66" fill="none" aria-hidden="true" class="mark"><g stroke="currentColor" stroke-linecap="round"><path d="M40 3C29 10 21 16 25 27c4 10 14 14 11 24-1 5-5 9-12 12M21 9C1 25 22 37 25 46c1.8 5 .2 9-4 13M43 10C29 23 42 30 47 39c4 8 1 15-5 20" stroke-width="2.1"/><path d="M11 23c-1 10 8 16 8 24M48 17c-3 6 3 13 5 16" stroke-width="1.5"/></g><path d="M38 10C13 31 57 34 35 59" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-dasharray=".1 7"/></svg><div><h1>Редактор сайта</h1><small>Сергей Салько</small></div></div>
+ <span id="status" role="status">Читаем страницу…</span>
+ <div class="tools" id="toolbar" hidden>
+  <button class="quiet" id="help" aria-label="Как пользоваться" title="Как пользоваться">?</button>
+  <button id="mobilePreview">Просмотр</button><button id="export">Скачать HTML</button>
+  <button class="primary" id="send">Опубликовать</button>
+ </div>
+</header>
+<section id="loading"><h2 id="loadHead">Открываем сайт…</h2><p id="loadText" class="note">Загружаем тексты и фотографии.</p><label id="fileOpen" hidden>Файл сайта<input id="local" type="file" accept=".html,text/html"></label></section>
+<main hidden>
+ <aside>
+  <div class="selector"><label><span class="tag">Раздел сайта</span><select id="section"></select></label></div>
+  <div id="panel"></div>
+  <footer>
+   <p class="note">Черновик хранится в этом браузере. Пока вы не опубликуете изменения, посетители их не увидят.</p>
+   <div class="row"><button id="save">Сохранить черновик</button><button id="reset" class="danger">Сбросить правки</button></div>
+  </footer>
+ </aside>
+ <div class="view">
+  <div class="cap"><div class="tag">Предпросмотр раздела</div><div class="device"><button id="wide" aria-pressed="true">Широкий</button><button id="phone" aria-pressed="false">Телефон</button></div><button id="full" class="small">Весь сайт ↗</button></div>
+  <div id="message" hidden role="status"></div>
+  <div class="frame"><iframe title="Предпросмотр раздела" id="preview" sandbox=""></iframe></div>
+ </div>
+</main>
+<div id="restore" hidden><p id="restoreText"></p><div class="row"><button id="resume" class="primary">Продолжить</button><button id="forget">Открыть версию сайта</button></div></div>
+<dialog id="test"><div class="cap"><b>Проверка сайта</b><button data-close>Вернуться к правкам</button></div><iframe id="entire" title="Страница целиком" sandbox="allow-scripts"></iframe></dialog>
+<dialog id="info"><button data-close class="x" aria-label="Закрыть">×</button><h2>Как изменить страницу</h2>
+<p>Выберите раздел. Измените текст или откройте нужную тему. Пустая строка разделяет абзацы, а <b>**две звёздочки**</b> выделяют текст полужирным в полях с форматированием.</p>
+<p>В блоке «Фотографии» можно заменить снимок, добавить новые кадры и поменять их местами. Внизу каждого раздела можно добавить свой блок с фото и текстом.</p>
+<p>Откройте «Весь сайт» или «Просмотр», чтобы проверить вкладки и галереи. «Скачать HTML» сохранит готовую страницу с изображениями и видео. Сохраните копию перед крупными изменениями.</p>
+<p>Для изменения сайта в интернете нажмите «Опубликовать». Без доступа к GitHub можно подготовить черновик и передать владельцу файл index.html.</p>
+<button class="primary" data-close>Понятно</button></dialog>
+<dialog id="publish">
+ <button class="x" data-close aria-label="Закрыть">×</button>
+ <h2>Публикация сайта</h2>
+ <p>Обновится публичная страница <a href="https://ninjatimeis.github.io/salko-sochi/" target="_blank" rel="noopener noreferrer">Сергея Салько</a>. Проверьте тексты и согласие на публикацию фотографий.</p>
+ <details open><summary>Через свой аккаунт GitHub</summary><div class="fields">
+ <ol><li>Скачайте готовую страницу под именем <b>index.html</b>.</li><li>Войдите в GitHub под аккаунтом с правом записи. Откройте загрузку и выберите только этот файл. Если браузер добавил цифру к имени, сначала верните имя index.html.</li><li>Оставьте ветку main и нажмите <b>Commit changes</b>. Дождитесь обновления страницы.</li></ol>
+ <div class="row"><button id="manual">Скачать index.html</button><a class="button small" href="https://github.com/Ninjatimeis/salko-sochi/upload/main" rel="noopener noreferrer" target="_blank">Открыть GitHub ↗</a></div>
+ </div></details>
+ <details id="direct"><summary>Опубликовать из редактора</summary><div class="fields">
+ <p class="note">Для владельца репозитория. Используйте личный fine-grained token GitHub только для Ninjatimeis/salko-sochi с правом Contents → Read and write. Ключ отправляется только на api.github.com, в черновик и на сайт он не записывается. Не передавайте его другим людям.</p>
+ <label>Ключ GitHub<input type="password" id="key" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="github_pat_…"></label>
+ <button id="put" class="primary">Обновить сайт на GitHub</button>
+ </div></details>
+ <p id="report" role="status"></p>
+</dialog>
+<script>
+'use strict';
+
+const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>Array.from(r.querySelectorAll(q));
+const make=(tag,cl='',txt='')=>{const x=document.createElement(tag);if(cl)x.className=cl;x.textContent=txt;return x};
+function push(p,...nodes){p.append(...nodes);return nodes[0]}
+function btn(p,label,action,cl=''){const b=push(p,make('button',cl,label));b.type='button';b.onclick=action;return b}
+function note(p,s){return push(p,make('p','note',s))}
+const form=$('#panel'),statusEl=$('#status'),menu=$('#section'),frame=$('#preview');
+const parts=[['home','Первый экран'],['practice','Личный приём'],['training','Обучение и семинары'],['school','Школа Причинности'],['about','Обо мне и образование'],['contacts','Запись и контакты'],['layout','Меню и подписи'],['booking','Окно записи и сообщения'],['extra','Дополнительные разделы']];
+const keyName='salko-v1-'+location.pathname;
+const production=location.origin==='https://ninjatimeis.github.io'&&location.pathname==='/salko-sochi/editor.html';
+let source='',base='',page,mode='home',pending=false,frozen=false,writing=false,storeDB,saver,renderer,focusItem=null,queued,epoch=0;
+const one=(q,r=page)=>$(q,r),many=(q,r=page)=>$$(q,r);
+const heading=t=>statusEl.textContent=t;
+const encode=s=>new TextEncoder().encode(s);
+const serialize=()=>'<!doctype html>\n'+page.documentElement.outerHTML+'\n';
+const parse=s=>new DOMParser().parseFromString(s,'text/html');
+const ids=['#messages','.school-info .letter','.courses','#booking','#contacts','.hero'];
+function loadPage(s){
+ const d=parse(s);
+ if(!d.documentElement.hasAttribute('data-salko')||!ids.every(sel=>$(sel,d))||!$('style',d))throw Error('Нужен полный файл index.html или Salko.html из комплекта сайта.');
+ page=d;
+}
+function dbOpen(){return new Promise((ok,no)=>{const q=indexedDB.open('salko-studio',1);q.onupgradeneeded=()=>q.result.createObjectStore('versions');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
+function record(method,data){return new Promise((ok,no)=>{
+ if(!storeDB){no(Error('Хранилище недоступно'));return}
+ const tx=storeDB.transaction('versions',method==='get'?'readonly':'readwrite'),s=tx.objectStore('versions');
+ const op=method==='put'?s.put(data,keyName):s[method](keyName);
+ tx.oncomplete=()=>ok(op.result);tx.onabort=tx.onerror=()=>no(tx.error)
+})}
+async function gitID(s){if(!window.crypto?.subtle)return '';
+ const payload=encode(s),head=encode('blob '+payload.byteLength+'\0'),joined=new Uint8Array(head.length+payload.length);
+ joined.set(head);joined.set(payload,head.length);
+ return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',joined)),n=>n.toString(16).padStart(2,'0')).join('')}
+async function saveNow(){
+ clearTimeout(saver);if(frozen||!page||writing)return;
+ const n=epoch;
+ try{await record('put',{html:serialize(),base,mode,updated:Date.now()});if(n===epoch){pending=false;heading('Черновик сохранён · '+new Date().toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'}))}}
+ catch{heading('Скачайте HTML для сохранения');pending=true}
+}
+function update(){pending=true;epoch++;heading('Сохраняем черновик…');clearTimeout(saver);saver=setTimeout(saveNow,750);paintSoon()}
+function paintSoon(){clearTimeout(renderer);renderer=setTimeout(draw,310)}
+function rebuild(){update();render(true)}
+async function init(text){
+ loadPage(text);source=text;base=await gitID(text);
+ $('#loading').hidden=true;$('main').hidden=false;$('#toolbar').hidden=false;
+ $('#direct').hidden=!production||!base||self!==top;
+ heading('Открыта версия сайта');render();
+ try{storeDB=await dbOpen();queued=await record('get');if(!queued)return;
+ if(await gitID(queued.html)===base&&base){await record('delete');return}
+ const clash=queued.base!==base;
+ $('#restoreText').textContent='Есть черновик от '+new Date(queued.updated).toLocaleString('ru')+'. '+(clash?'На сайте уже другая версия. Предыдущий черновик можно скачать отдельно.':'Продолжить работу с ним?');
+ $('#resume').textContent=clash?'Скачать черновик':'Продолжить';$('#restore').hidden=false;
+ $('main').inert=$('#toolbar').inert=true;frozen=true;
+ }catch{heading('Автосохранение недоступно')}
+}
+function thaw(){frozen=false;$('main').inert=$('#toolbar').inert=false;$('#restore').hidden=true}
+$('#resume').onclick=()=>{if(queued.base!==base){download(queued.html,'draft.html');return}
+ loadPage(queued.html);mode=queued.mode||'home';thaw();render();heading('Открыт черновик')};
+$('#forget').onclick=async()=>{if(!confirm('Удалить сохранённый черновик с этого устройства?'))return;await record('delete').catch(()=>{});thaw();heading('Открыта версия сайта')};
+$('#reset').onclick=async()=>{if(!confirm('Удалить правки в этом браузере и открыть исходную версию?'))return;
+ clearTimeout(saver);epoch++;await record('delete').catch(()=>{});pending=false;loadPage(source);render();heading('Правки сброшены')};
+$('#save').onclick=saveNow;
+window.addEventListener('beforeunload',e=>{if(pending||writing){e.preventDefault();e.returnValue=''}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&pending)saveNow()});
+function group(p,title){
+ const d=push(p,make('details')),caption=push(d,make('summary','',title)),area=push(d,make('div','fields'));
+ return area
+}
+function pile(p,label){const c=push(p,make('section','pile'));push(c,make('h3','',label));return c}
+function input(p,label,value,change,rows=0){
+ const wrap=push(p,make('label','',label)),a=push(wrap,make(rows?'textarea':'input'));
+ if(rows)a.rows=rows;a.value=value;
+ a.addEventListener('input',()=>{change(a.value);update()});return a
+}
+function content(n){
+ return [...n.childNodes].map(x=>x.nodeType===3?x.data:x.nodeName==='STRONG'?'**'+x.textContent+'**':x.nodeName==='BR'?'\n':x.textContent).join('')
+}
+function formatted(n,val){
+ n.replaceChildren();
+ val.split(/(\*\*[\s\S]+?\*\*)/g).forEach((s,i)=>{if(i%2){const b=page.createElement('strong');b.textContent=s.slice(2,-2);n.append(b)}else n.append(s)});
+}
+function prose(p,label,n,rows=4){
+ const a=input(p,label,content(n),s=>{formatted(n,s);n.classList.add('verbatim')},rows);
+ const bar=push(p,make('div','row'));
+ btn(bar,'Жирный',()=>{const l=a.selectionStart,r=a.selectionEnd,s=a.value.slice(l,r);
+ if(l===r){a.focus();a.placeholder='Выделите текст';return}
+ a.setRangeText(s.startsWith('**')&&s.endsWith('**')?s.slice(2,-2):'**'+s+'**',l,r,'select');
+ a.dispatchEvent(new Event('input'));a.focus()}).style.fontWeight='700';
+ note(bar,'Или **текст**');return a
+}
+function field(p,label,n,rows=0){
+ if(typeof n==='string')n=one(n);
+ const t=[...n.childNodes].find(x=>x.nodeType===3&&x.data.trim());
+ if(!t&&!n.children.length)return input(p,label,n.textContent,v=>n.textContent=v,rows);
+ if(n.matches('#work-title,#bio-title')){
+ const ref=t||n.insertBefore(page.createTextNode(''),n.firstChild);return input(p,label,ref.data.trimEnd(),v=>ref.data=v.trimEnd()+' ')
+ }
+ const ref=t||n.appendChild(page.createTextNode(''));
+ return input(p,label,ref.data,v=>{ref.data=v;if(rows)n.style.whiteSpace='pre-wrap'},rows)
+}
+function attr(p,label,el,prop){return input(p,label,el.getAttribute(prop)||'',v=>el.setAttribute(prop,v))}
+function photosrc(img){
+ const src=img.getAttribute('src')||'';
+ return /^data:image\/(jpeg|png|webp|gif);base64,/i.test(src)?src:''
+}
+async function readPic(f){
+ if(!f||!/^image\/(jpe?g|png|webp|avif)$/i.test(f.type)||f.size>25*1024*1024)throw Error('Выберите JPEG, PNG, WebP или AVIF до 25 МБ.');
+ const url=URL.createObjectURL(f),im=new Image();
+ try{im.src=url;await im.decode();
+ const scale=Math.min(1,1800/Math.max(im.naturalHeight,im.naturalWidth)),c=document.createElement('canvas');
+ c.width=Math.max(1,Math.round(im.naturalWidth*scale));c.height=Math.max(1,Math.round(im.naturalHeight*scale));c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ return {src:c.toDataURL('image/webp',.88),w:c.width,h:c.height}
+ }finally{URL.revokeObjectURL(url)}
+}
+function fileButton(p,title,done,multi=false){
+ const picker=push(p,make('input'));picker.type='file';picker.hidden=true;picker.multiple=multi;picker.accept='image/jpeg,image/png,image/webp,image/avif';
+ const b=btn(p,title,()=>picker.click(),'plus');
+ picker.onchange=async()=>{if(!picker.files.length)return;const before=mode;b.disabled=true;b.textContent='Обработка…';
+ try{const arr=[];for(const f of picker.files)arr.push(await readPic(f));
+ if(before!==mode||!b.isConnected)return;
+ done(arr);rebuild()}catch(e){alert(e.message||'Не удалось открыть фото')}finally{picker.value='';b.disabled=false;b.textContent=title}}
+}
+function replaceImg(img,data){img.src=data.src;img.width=data.w;img.height=data.h;img.removeAttribute('srcset')}
+function move(p,item,minimum=0,selector='*',canRemove=true){
+ const bar=push(p,make('div','row')),siblings=[...item.parentElement.children].filter(n=>n.matches(selector)),k=siblings.indexOf(item);
+ const prev=siblings[k-1],next=siblings[k+1];
+ if(siblings.length>1){
+ btn(bar,'↑ Выше',()=>{prev.before(item);rebuild()}).disabled=!prev;
+ btn(bar,'↓ Ниже',()=>{next.after(item);rebuild()}).disabled=!next}
+ if(canRemove&&siblings.length>minimum)btn(bar,'Убрать',()=>{if(confirm('Убрать этот элемент со страницы?')){item.remove();rebuild()}},'danger')
+}
+function pictures(p,target,kind){
+ const root=typeof target==='string'?one(target):target,photoSet=kind==='gallery';
+ const list=photoSet?many('img',root):[root];
+ function recount(){if(!photoSet)return;const pics=many('img',root);pics.forEach((img,i)=>img.hidden=i>0);one('figcaption span',root.closest('figure')).textContent='1 / '+pics.length}
+ recount();
+ list.forEach((img,i)=>{
+ const box=push(p,make('div','item')),thumb=push(box,make('img'));thumb.src=photosrc(img);thumb.alt=img.alt||'Фотография';
+ fileButton(box,photoSet?'Заменить фото '+(i+1):'Заменить фото',([data])=>{
+ replaceImg(img,data);
+ if(kind==='portrait')img.closest('.portrait').classList.add('personal');
+ if(kind==='poster'){const full=one('#poster-view img');replaceImg(full,data);full.alt=img.alt}
+ });
+ const a=attr(box,'Описание снимка',img,'alt');
+ if(kind==='poster')a.addEventListener('input',()=>one('#poster-view img').alt=a.value);
+ if(photoSet)move(box,img,1,'img');
+ if(kind==='block')btn(box,'Удалить фото',()=>{if(confirm('Убрать фото из блока?')){img.remove();rebuild()}},'danger')
+ });
+ if(photoSet)fileButton(p,'＋ Добавить фотографии',arr=>{
+ for(const data of arr){const x=page.createElement('img');replaceImg(x,data);x.alt='';x.loading='lazy';root.append(x)}recount()},true);
+}
+
+function addBlocks(p){
+ const places={home:'.hero',practice:'#practice .panel-body',training:'#training .panel-body',school:'.school-info',about:'.bio-text',contacts:'#contacts>div',extra:'main'};
+ if(!places[mode])return;
+ const pos=one(places[mode]),area=pile(p,mode==='extra'?'Новые разделы перед контактами':'Дополнительные блоки');
+ let zone=[...pos.children].find(x=>x.classList.contains('extra-blocks'));
+ if(zone)many('.extra-block',zone).forEach((el,i)=>{
+ const box=push(area,make('div','item'));field(box,'Заголовок '+(i+1),one('h4',el));prose(box,'Текст',one('.verbatim',el));
+ if(one('img',el))pictures(box,one('img',el),'block');
+ else fileButton(box,'＋ Добавить фото',([data])=>{const img=page.createElement('img');img.alt='';img.loading='lazy';replaceImg(img,data);el.append(img)});
+ move(box,el,0,'.extra-block')
+ });
+ btn(area,'＋ Добавить блок',()=>{
+ if(!zone){
+ zone=page.createElement('div');zone.className='extra-blocks'+(['home','extra'].includes(mode)?' wrap':'');
+ if(mode==='extra')one('#contacts').before(zone);
+ else if(['practice','training','contacts'].includes(mode))one('.btn',pos).before(zone);
+ else pos.append(zone)
+ }
+ const el=page.createElement('section');el.className='extra-block';el.innerHTML='<h4>Новый раздел</h4><div class="verbatim"></div>';zone.append(el);focusItem=null;rebuild();
+ const a=$('.pile:last-child>.item:last-of-type input:not([type=file])',form)[0];if(a){a.focus();a.select()}
+ },'plus')
+}
+function addTopic(c,parent,school=false){
+ const docBox=page.createElement('details');if(!school)docBox.setAttribute('name','course');
+ docBox.innerHTML='<summary><span>Новая тема</span></summary>\n\n<div class="'+(school?'school-text':'course-info')+'"><div class="verbatim"></div></div>';
+ one('summary',docBox).append(one('details summary svg').cloneNode(true));
+ if(!school)one('.course-info',docBox).append(one('.courses .request').cloneNode(true));
+ if(school&&one('.extra-blocks',parent))one('.extra-blocks',parent).before(docBox);else parent.append(docBox);
+ focusItem=docBox;rebuild();
+}
+function topics(box,parent,school){
+ const items=[...parent.children].filter(n=>n.tagName==='DETAILS');
+ for(const el of items){
+ const title=one('summary span',el),sub=group(box,title.textContent);
+ const titleBox=field(sub,'Название',title,2);titleBox.oninput=()=>one('summary',sub.parentNode).textContent=title.textContent;
+ const body=one('.verbatim',el);
+ prose(sub,'Текст',body,10);
+ const illustration=one('img.topic-photo',el);
+ if(illustration)pictures(sub,illustration,'block');
+ else fileButton(sub,'＋ Добавить фото к теме',([data])=>{
+ const img=page.createElement('img');img.className='topic-photo';img.alt='';img.loading='lazy';replaceImg(img,data);body.after(img);focusItem=el
+ });
+ const editorCard=sub.parentNode;editorCard.ontoggle=()=>{if(editorCard.open)focusItem=el;else if(focusItem===el)focusItem=null;paintSoon()};
+ if(el===focusItem)editorCard.open=true;editorCard.setAttribute('name','program');
+ move(sub,el,1,'details')
+ }
+ btn(box,school?'＋ Добавить тему':'＋ Добавить семинар',()=>addTopic(box,parent,school),'plus')
+}
+function linkField(p,title,el,kind,paired){
+ const orig=el.getAttribute('href');const a=input(p,title,orig,v=>{
+ const pattern=kind==='map'?/^https:\/\/[^\s]+$/i:kind==='ig'?/^https:\/\/(www\.)?instagram\.com\/[a-z0-9_.]+\/?$/i:kind==='wa'?/^https:\/\/wa\.me\/\d{7,16}\/?$/:/^https:\/\/t\.me\/[a-z0-9_]+\/?$/i;
+ a.setCustomValidity(pattern.test(v)?'':'Проверьте ссылку https://');
+ if(a.validity.valid){el.setAttribute('href',v);if(paired)one(paired).setAttribute('href',v);
+ if(kind==='ig')many('.ig-name').forEach(n=>n.textContent='@'+v.split('/').filter(Boolean).pop())}
+ });
+ return a
+}
+function showContact(p){
+ field(p,'Заголовок','#contacts-title');field(p,'Текст','#contacts>div>p',3);
+ const where=one('address>div:first-child div');
+ const loc=field(p,'Адрес',where);loc.addEventListener('input',()=>{const label=one('.location');[...label.childNodes].find(x=>x.nodeType===3).data=loc.value});
+ linkField(p,'Ссылка на карту',one('a',where),'map');
+ const ph=input(p,'Телефон',one('address a[href^="tel:"]').textContent,v=>{
+ const num=v.replace(/[^\d]/g,'');ph.setCustomValidity(num.length<7||num.length>15?'Проверьте номер':'');
+ many('a[href^="tel:"]').forEach(a=>{a.setAttribute('href','tel:+'+num);
+ if(one('span',a)){one('span',a).textContent=v;a.setAttribute('aria-label','Позвонить по номеру '+v)}
+ else{const node=[...a.childNodes].find(x=>x.nodeType===3)||a.appendChild(page.createTextNode(''));node.data=v}});
+ one('.max-note span').textContent=v
+ });
+ const email=input(p,'Электронная почта',one('address a[href^="mailto:"]').textContent,v=>{
+ many('a[href^="mailto:"]').forEach(a=>a.setAttribute('href','mailto:'+v));one('address a[href^="mailto:"]').textContent=v
+ });email.type='email';email.required=true;
+ linkField(p,'Telegram',one('address a[href*="t.me/"]'),'tg','#tg');
+ linkField(p,'WhatsApp',one('address a[href*="wa.me/"]'),'wa','#wa');
+ linkField(p,'Instagram',one('address a[href*="instagram.com/"]'),'ig','#instagram');
+ field(p,'Подсказка под телефоном','address small');field(p,'Кнопка записи','#contacts .btn');field(p,'Подпись карты','address>div:first-child a');
+}
+function render(preserve=false){
+ const sc=$('aside'),prev=sc.scrollTop;
+ if(!preserve)focusItem=null;
+ form.replaceChildren();menu.value=mode;
+ const p=form;
+ if(mode==='home'){
+ field(p,'Заголовок · первая строка','h1');field(p,'Вторая строка','h1 em');
+ field(p,'Подзаголовок','.hero-subtitle');field(p,'Имя и отчество с фамилией','.full-name');
+ const about=pile(p,'Краткое представление');
+ for(const [i,span] of many('.intro span').entries())field(about,'Строка '+(i+1),span,2);
+ const image=pile(p,'Основной портрет');pictures(image,'.portrait img','portrait');
+ field(p,'Кнопка записи','.hero .btn');field(p,'Кнопка видео','.movie')
+ }
+ if(mode==='practice'){
+ field(p,'Надпись над заголовком','#practice .section-note');field(p,'Заголовок','#practice h3');
+ many('#practice .panel-body>p:not(.online-note)').forEach((n,i)=>prose(p,'Абзац '+(i+1),n,4));
+ const on=one('.online-note'),a=one('a',on);
+ for(const [label,node] of [['До ссылки',on.firstChild],['Текст ссылки',a.firstChild],['После ссылки',on.lastChild]]){
+ if(node?.nodeType===3)input(p,label,node.data,v=>node.data=v)
+ }
+ field(p,'Подзаголовок','#practice summary');prose(p,'Перед приёмом',one('#practice details p'));
+ field(p,'Кнопка записи','#practice .btn');pictures(pile(p,'Фотографии'),'#practice .photos','gallery')
+ }
+ if(mode==='training'){
+ field(p,'Надпись над заголовком','#training .section-note');field(p,'Заголовок','#training h3');prose(p,'Вступление',one('#training .panel-body>p'),3);
+ const gall=group(p,'Фотографии раздела');pictures(gall,'#training .photos','gallery');
+ for(const [i,col] of many('.course-group').entries()){
+ const g=pile(p,'Группа '+(i+1));field(g,'Название группы',one('h4',col));topics(g,col,false)
+ }
+ input(p,'Подпись ссылки под семинаром',one('.request').textContent,v=>many('.request').forEach(a=>a.textContent=v));
+ field(p,'Кнопка записи','#training .panel-body>.btn')
+ }
+ if(mode==='school'){
+ field(p,'Надпись над заголовком','#school .section-note');field(p,'Заголовок','#school h3');
+ prose(p,'Обращение',one('.letter'),11);
+ topics(pile(p,'Программа и метод'),one('.school-info'),true);
+ pictures(pile(p,'Афиша школы'),'.poster img','poster');
+ field(p,'Подпись канала','.channel small');field(p,'Название канала','.channel>span:nth-child(2)');
+ linkField(p,'Ссылка на Telegram-канал',one('.channel'),'tg');
+ field(p,'Основная кнопка','.school-actions .btn');field(p,'Вторая кнопка','.school-actions .secondary')
+ }
+ if(mode==='about'){
+ field(p,'Метка','.bio .eyebrow');field(p,'Имя','#bio-title');field(p,'Фамилия','#bio-title em');
+ many('.bio-text>p:not(.eyebrow)').forEach((el,i)=>prose(p,'Абзац '+(i+1),el,3));
+ const edu=pile(p,'Образование');field(edu,'Название',one('.bio-text summary'));
+ many('.education li').forEach((el,i)=>{const block=push(edu,make('div','item'));prose(block,'Строка '+(i+1),el,3);move(block,el,1,'li')});
+ btn(edu,'＋ Добавить строку',()=>{one('.education').append(page.createElement('li'));rebuild()},'plus');
+ field(p,'Второй заголовок',one('.bio-text details:last-of-type summary'));
+ many('.bio-text details p').forEach((n,i)=>prose(p,'Описание '+(i+1),n,3));
+ pictures(pile(p,'Фотография'),'.bio-picture img','single');field(p,'Подпись','.bio-picture figcaption')
+ }
+ if(mode==='contacts')showContact(p);
+ if(mode==='layout'){
+ input(p,'Имя на логотипе',one('.top .brand span').textContent,v=>{
+ one('.top .brand span').textContent=v;one('.top .brand').setAttribute('aria-label',v+', в начало страницы');
+ const logo=one('footer .brand');const n=[...logo.childNodes].find(x=>x.nodeType===3)||logo.appendChild(page.createTextNode(''));n.data=v
+ });
+ many('#menu a').forEach((a,i)=>{const ctl=field(p,'Пункт меню '+(i+1),a);
+ const tab=one('.switcher a[href="'+a.getAttribute('href')+'"]');if(tab)ctl.addEventListener('input',()=>tab.textContent=ctl.value)});
+ field(p,'Название направлений','#work-title');field(p,'Цветная часть','#work-title em');
+ field(p,'Нижняя подпись','footer p',4);field(p,'Ссылка наверх','footer a:last-child');
+ field(p,'Название вкладки','title');attr(p,'Описание сайта',one('meta[name=description]'),'content')
+ }
+ if(mode==='booking'){
+ field(p,'Подсказка в окне записи','.booking-box #subject+p',3);
+ field(p,'Подпись почты','#email');field(p,'Подпись MAX','.max-note');
+ const data=JSON.parse(one('#messages').textContent);
+ const put=()=>one('#messages').textContent=JSON.stringify(data).replaceAll('<','\\u003c');
+ input(p,'Приветствие',data.greeting,v=>{data.greeting=v;put()});
+ input(p,'Запрос по конкретному семинару',data.topic,v=>{data.topic=v;put()},3);
+ note(p,'Оставьте {тема} в строке выше. На сайте вместо неё будет название семинара.');
+ for(const [id,title] of Object.entries({practice:'Приём',online:'Онлайн-консультация',training:'Обучение',school:'Семинар школы',consult:'Вопрос о школе'})){
+ const g=group(p,title);g.parentNode.dataset.msg=id;g.parentNode.setAttribute('name','booking');g.parentNode.ontoggle=paintSoon;input(g,'Заголовок',data[id][0],v=>{data[id][0]=v;put()});input(g,'Текст сообщения',data[id][1],v=>{data[id][1]=v;put()},4)
+ }}
+ if(mode==='extra')note(p,'Добавляйте самостоятельные разделы с текстом и фотографиями. Они появятся между биографией и контактами.');
+ addBlocks(p);
+ sc.scrollTop=preserve?prev:0;
+ if(!preserve&&matchMedia('(max-width:780px)').matches)window.scrollTo(0,0);
+ if(focusItem&&focusItem.isConnected){const open=$('details[open]',p);if(open&&preserve)open.scrollIntoView({block:'nearest'})}
+ draw()
+}
+for(const [key,label] of parts)menu.add(new Option(label,key));
+const valid=()=>{const x=$('input:invalid',form);if(x){x.reportValidity();return false}return true};
+menu.onchange=()=>{if(!valid()){menu.value=mode;return}mode=menu.value;render()};
+
+function draw(){
+ clearTimeout(renderer);
+ if(!page||matchMedia('(max-width:780px)').matches)return;
+ const selectors={home:'.hero',practice:'#practice',training:'#training',school:'#school',about:'#about',contacts:'#contacts',layout:'.top,.work-head,footer',booking:'#booking',extra:'main>.extra-blocks'};
+ const bits=many(selectors[mode]).map(orig=>{
+ const n=orig.cloneNode(true);
+ many('img',n).forEach(img=>img.loading='eager');
+ many('script,iframe,object,embed',n).forEach(el=>el.remove());
+ if(mode==='booking'){
+ const m=JSON.parse(one('#messages').textContent),type=$('details[open]',form)?.dataset.msg||'practice';
+ n.open=true;one('#booking-title',n).textContent=m[type][0];one('#subject',n).textContent=m.greeting+m[type][1];
+ one('#instagram',n).hidden=['school','consult'].includes(type)
+ }
+ if(mode==='layout'&&n.matches('.work-head'))n.classList.add('wrap');
+ if(mode==='about'||mode==='practice')many('details',n).forEach(d=>d.open=true);
+ if(focusItem&&orig.contains(focusItem)){
+ const ix=many('details',orig).indexOf(focusItem),target=many('details',n)[ix];
+ if(target){
+ const container=mode==='school'?one('.school-info',n):target.parentElement;
+ target.open=true;container.replaceChildren(target);
+ const body=one('.panel-body',n);body.replaceChildren(container);n.replaceChildren(body);n.classList.add('focused')
+ }}
+ return n.outerHTML
+ }).join('');
+ frame.srcdoc='<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>'+one('style').textContent+
+ 'html{scroll-behavior:auto}*{animation:none!important;transition:none!important}a,button,summary{pointer-events:none}body{margin:0}body>.panel{margin:12px}.focused,.focused .panel-body{display:block!important}.focused .school-info{max-width:48rem;margin:auto}.work-head{padding-block:40px}.top{position:static}#menu{position:static;display:flex;flex-wrap:wrap;visibility:visible;opacity:1;transform:none}#booking{position:relative;margin:30px auto}body>.empty{padding:2rem;color:#386562;font-size:17px}.photos img[hidden]{display:none!important}</style></head><body id="home">'+
+ (bits&&!(mode==='extra'&&!one('main>.extra-blocks .extra-block'))?bits:'<p class="empty">Здесь появятся добавленные разделы.</p>')+'</body></html>';
+}
+function widthMode(phone){
+ frame.classList.toggle('phone',phone);
+ $('#phone').setAttribute('aria-pressed',String(phone));$('#wide').setAttribute('aria-pressed',String(!phone))
+}
+$('#phone').onclick=()=>widthMode(true);$('#wide').onclick=()=>widthMode(false);
+matchMedia('(max-width:780px)').addEventListener('change',draw);
+$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('#help').onclick=()=>$('#info').showModal();
+$('#full').onclick=$('#mobilePreview').onclick=()=>{
+ if(!valid())return;
+ const target=['school','training','practice','contacts','about'].includes(mode)?'#'+mode:'#home';
+ const clone=page.documentElement.cloneNode(true),script=one('body>script:not([type])',clone);
+ if(script){
+ script.textContent=script.textContent.replace("history.pushState(null,'',link.hash)","void 0");
+ const extra=page.createElement('script');
+ extra.textContent='const dest='+JSON.stringify(target)+';'+
+ 'document.addEventListener("click",ev=>{const a=ev.target.closest("a");if(!a||ev.defaultPrevented)return;ev.preventDefault();if(a.hash&&a.getAttribute("href").startsWith("#"))document.getElementById(a.hash.slice(1))?.scrollIntoView()});'+
+ 'window.addEventListener("load",()=>{const tab=Array.from(document.querySelectorAll("#menu a")).find(a=>a.hash===dest);if(tab)tab.click()},{once:true});';
+ one('body',clone).append(extra)
+ }
+ $('#test').showModal();
+ $('#entire').srcdoc='<!doctype html>\n'+clone.outerHTML
+};
+$('#test').onclose=()=>{$('#entire').removeAttribute('srcdoc')};
+function download(s,name='index.html'){
+ const a=make('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/html;charset=utf-8'}));a.download=name;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+$('#export').onclick=$('#manual').onclick=()=>{if(valid())download(serialize())};
+const report=(s,error=false)=>{$('#report').textContent=s;$('#report').classList.toggle('bad',error)};
+$('#send').onclick=()=>{
+ if(!valid()||frozen||writing)return;
+ report('');$('#publish').showModal()
+};
+$('#publish').onclose=()=>{$('#key').value=''};
+$('#publish').oncancel=e=>{if(writing)e.preventDefault()};
+function toBase64(s){
+ const bytes=encode(s),parts=[];
+ for(let i=0;i<bytes.length;i+=24576)parts.push(btoa(String.fromCharCode(...bytes.subarray(i,i+24576))));
+ return parts.join('')
+}
+$('#put').onclick=async()=>{
+ if(!production||self!==top||!base||writing||frozen||!valid())return;
+ const token=$('#key').value.trim();$('#key').value='';
+ if(!/^github_pat_[a-zA-Z0-9_]+$/.test(token)){report('Нужен fine-grained token GitHub с доступом к этому репозиторию.',true);return}
+ const content=serialize();
+ if(encode(content).length>90*1024*1024){report('Файл получился слишком большим. Уменьшите количество или размер фото.',true);return}
+ if(pending)saveNow();
+ const url='https://api.github.com/repos/Ninjatimeis/salko-sochi/contents/index.html';
+ const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github.object+json'};
+ const opts={headers,cache:'no-store',redirect:'error',credentials:'omit',referrerPolicy:'no-referrer'};
+ const error=status=>[401,403,404].includes(status)?'Проверьте срок действия ключа и разрешение на запись в репозиторий.':status===409?'Страница изменилась после открытия. Обновите редактор и проверьте правки.':'Ошибка GitHub ('+status+'). Проверьте доступ и размер файла.';
+ const lock=on=>{writing=on;$$('button,input',$('#publish')).forEach(b=>b.disabled=on)};
+ try{
+ lock(true);report('Сверяем версию сайта с GitHub…');
+ const info=await fetch(url+'?ref=main',opts);
+ if(!info.ok){report(error(info.status),true);return}
+ if((await info.json()).sha!==base){report('С момента загрузки сайт изменился или публикация ещё в процессе. Скачайте копию правок, дождитесь обновления и заново откройте редактор. Перезапись отменена.',true);return}
+ if(await gitID(content)===base){report('Эта версия уже опубликована.');return}
+ report('Сохраняем изменения на GitHub…');
+ const request=await fetch(url,{...opts,method:'PUT',headers:{...headers,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({message:'Обновить материалы сайта Сергея Салько',branch:'main',content:toBase64(content),sha:base})});
+ if(!request.ok){report(error(request.status),true);return}
+ const next=(await request.json()).content?.sha;
+ if(!next||next!==await gitID(content))throw Error();
+ base=next;epoch++;source=content;pending=false;clearTimeout(saver);await record('delete').catch(()=>{});
+ heading('Изменения отправлены на GitHub');report('Готово. GitHub принял изменения. Сайт обновится после завершения публикации.');
+ }catch{report('Не удалось подтвердить публикацию. Проверьте версию на GitHub и подключение к сети. Сохраните копию файла.',true)}
+ finally{lock(false)}
+};
+function promptFile(msg){
+ $('#loading').hidden=false;$('#toolbar').hidden=true;$('main').hidden=true;
+ $('#loadHead').textContent='Откройте файл сайта';$('#loadText').textContent=msg;
+ $('#fileOpen').hidden=false;heading('Выбор файла')
+}
+$('#local').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ if(production)return;
+ try{await init(await f.text())}catch{promptFile('Не удалось открыть файл. Выберите полный index.html или Salko.html из комплекта сайта.')}
+ e.target.value=''
+};
+(async()=>{
+ if(location.protocol==='file:'){promptFile('Выберите исходный index.html из архива или полную страницу Salko.html.');return}
+ try{
+ const response=await fetch('./index.html',{cache:'no-store',redirect:'error'});
+ if(!response.ok)throw Error();
+ await init(await response.text())
+ }catch{
+ if(production){$('#loadHead').textContent='Не удалось открыть страницу';$('#loadText').textContent='Проверьте соединение и обновите вкладку. После публикации подождите несколько минут.';heading('Сайт недоступен')}
+ else promptFile('Выберите полный файл index.html или Salko.html из комплекта сайта.')
+ }
+})();
+</script>
+</body>
+</html>
